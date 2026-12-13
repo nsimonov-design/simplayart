@@ -132,7 +132,7 @@ def page(path, title, desc, body, lang="ru", schema=(), active=None, og="og-olga
 <meta name="theme-color" content="#FBF8F5">
 <link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@300;400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="{R}assets/style.css?v={ver("style.css")}">
 {head_extra}{ld(graph)}
 </head>

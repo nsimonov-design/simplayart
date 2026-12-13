@@ -15,7 +15,7 @@ const LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory
 // шрифты для клейма и плашки + контуры букв для надписи на подиуме
 const fontJson = await fetch(new URL('./three/sim-font.json', import.meta.url)).then(r => r.json()).catch(() => null);
 try {
-  await Promise.race([Promise.all(['800 27px Manrope', '600 25px Manrope', '500 30px Unbounded', '400 30px Unbounded'].map(f => document.fonts.load(f))),
+  await Promise.race([Promise.all(['800 27px Nunito', '600 25px "Golos Text"', '800 30px Nunito', '600 30px "Golos Text"'].map(f => document.fonts.load(f))),
     new Promise(r => setTimeout(r, 2000))]);
 } catch {}
 setFont(fontJson);

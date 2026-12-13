@@ -271,16 +271,16 @@ function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w
 export function drawPlate(g, W, H) {
   const u = Math.min(W, H) / 1080, h = 66 * u;
   g.save(); g.textBaseline = 'middle';
-  g.font = `500 ${30 * u}px Unbounded, Manrope, sans-serif`; const w1 = g.measureText(BRAND.nick).width;
-  g.font = `600 ${25 * u}px Manrope, sans-serif`; const w2 = g.measureText(BRAND.url).width;
+  g.font = `800 ${30 * u}px Nunito, sans-serif`; const w1 = g.measureText(BRAND.nick).width;
+  g.font = `600 ${25 * u}px "Golos Text", sans-serif`; const w2 = g.measureText(BRAND.url).width;
   // сверху: снизу в Reels кадр закрывают подпись и кнопки Instagram
   const w = 28 * u + 50 * u + 14 * u + w1 + 26 * u + w2 + 28 * u, x = (W - w) / 2, y = H > W * 1.4 ? H * 0.115 : 48 * u;
   g.fillStyle = 'rgba(255,255,255,.82)'; rr(g, x, y, w, h, h / 2); g.fill();
   dots(g, x + 28 * u + 9 * u, y + h / 2, 9 * u, 16 * u);
   let cx = x + 28 * u + 50 * u + 14 * u;
-  g.fillStyle = INK; g.font = `500 ${30 * u}px Unbounded, Manrope, sans-serif`; g.textAlign = 'left'; g.fillText(BRAND.nick, cx, y + h / 2 + u);
+  g.fillStyle = INK; g.font = `800 ${30 * u}px Nunito, sans-serif`; g.textAlign = 'left'; g.fillText(BRAND.nick, cx, y + h / 2 + u);
   cx += w1 + 26 * u;
-  g.fillStyle = INK2; g.font = `600 ${25 * u}px Manrope, sans-serif`; g.fillText(BRAND.url, cx, y + h / 2 + u);
+  g.fillStyle = INK2; g.font = `600 ${25 * u}px "Golos Text", sans-serif`; g.fillText(BRAND.url, cx, y + h / 2 + u);
   g.restore();
 }
 function fit(g, text, font, size, maxW) { let s = size; do { g.font = font.replace('#', s); s -= 2; } while (g.measureText(text).width > maxW && s > 10); }
@@ -290,11 +290,11 @@ export function drawEndCard(g, W, H, k) {
   g.save(); g.fillStyle = `rgba(251,248,245,${0.95 * k})`; g.fillRect(0, 0, W, H);
   g.globalAlpha = k; g.textAlign = 'center'; g.textBaseline = 'middle';
   dots(g, W / 2 - 36 * u, cy - 170 * u, 18 * u, 36 * u);
-  g.fillStyle = INK; fit(g, 'Собрано в 3D-конструкторе', '400 #px Unbounded, sans-serif', 58 * u, W * 0.86); g.fillText('Собрано в 3D-конструкторе', W / 2, cy - 72 * u);
-  fit(g, 'PLAY', '500 #px Unbounded, sans-serif', 96 * u, W * 0.86); g.fillText('PLAY', W / 2, cy + 18 * u);
-  g.fillStyle = INK2; fit(g, 'по мотивам работ Ольги Симоновой · sim.play.art', '600 #px Manrope, sans-serif', 32 * u, W * 0.86);
+  g.fillStyle = INK; fit(g, 'Собрано в 3D-конструкторе', '800 #px Nunito, sans-serif', 58 * u, W * 0.86); g.fillText('Собрано в 3D-конструкторе', W / 2, cy - 72 * u);
+  fit(g, 'PLAY', '800 #px Nunito, sans-serif', 96 * u, W * 0.86); g.fillText('PLAY', W / 2, cy + 18 * u);
+  g.fillStyle = INK2; fit(g, 'по мотивам работ Ольги Симоновой · sim.play.art', '600 #px "Golos Text", sans-serif', 32 * u, W * 0.86);
   g.fillText('по мотивам работ Ольги Симоновой · sim.play.art', W / 2, cy + 112 * u);
-  g.fillStyle = COBALT; fit(g, BRAND.url, '500 #px Unbounded, sans-serif', 44 * u, W * 0.86); g.fillText(BRAND.url, W / 2, cy + 190 * u);
+  g.fillStyle = COBALT; fit(g, BRAND.url, '800 #px Nunito, sans-serif', 44 * u, W * 0.86); g.fillText(BRAND.url, W / 2, cy + 190 * u);
   g.restore();
 }
 

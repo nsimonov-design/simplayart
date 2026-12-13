@@ -6,7 +6,7 @@ import { GLTFExporter } from './three/GLTFExporter.js';
 import { RoomEnvironment } from './three/RoomEnvironment.js';
 import { SHAPES, CATS, geometry, rng } from './shapes.js?v=5a5c0570';
 import { COLORS, TEX, PRINTS, makeMaterial, printCanvas } from './materials.js?v=370f040d';
-import { BRAND, setFont, makeStand, drawPlate, drawEndCard, pngWithMeta, fileMeta } from './brand.js?v=2319d31c';
+import { BRAND, setFont, makeStand, drawPlate, drawEndCard, pngWithMeta, fileMeta } from './brand.js?v=11708f44';
 
 // Ограничения: сцена и ссылка на сборку не должны вешать браузер
 const MAX_ITEMS = 50, MAX_HASH = 12000;
@@ -15,7 +15,7 @@ const LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory
 // шрифты для клейма и плашки + контуры букв для надписи на подиуме
 const fontJson = await fetch(new URL('./three/sim-font.json?v=3fde0340', import.meta.url)).then(r => r.json()).catch(() => null);
 try {
-  await Promise.race([Promise.all(['800 27px Manrope', '600 25px Manrope', '500 30px Unbounded', '400 30px Unbounded'].map(f => document.fonts.load(f))),
+  await Promise.race([Promise.all(['800 27px Nunito', '600 25px "Golos Text"', '800 30px Nunito', '600 30px "Golos Text"'].map(f => document.fonts.load(f))),
     new Promise(r => setTimeout(r, 2000))]);
 } catch {}
 setFont(fontJson);
